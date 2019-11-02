@@ -1,8 +1,8 @@
 When Rebus handles an incoming message, it constructs a handler pipeline. Why is that?
-Rebusはやってくるメッセージをハンドルするとき、handler pipelineを構成します。それはどのようなものか。
+ーーーRebusはやってくるメッセージをハンドルするとき、handler pipelineを構成します。それはどのようなものか。
 
 Well, first of all: Your `IHandlerActivator` may return multiple handler instances when asked to activate handlers for a particular message type. E.g. you might have two things happening upon receiving a `CustomerMoved` event:
-まず第一に、あなたの`IHandlerActivator`は、特定のメッセージ型によって起動するハンドラを尋ねたとき、複数のハンドラインスタンスを返します。例を挙げると、`CustomerMoved`イベントを受信したとき、二つの出来事を起こすことになります。:
+ーーーまず第一に、あなたの`IHandlerActivator`は、特定のメッセージ型によって起動するハンドラを尋ねたとき、複数のハンドラインスタンスを返します。例を挙げると、`CustomerMoved`イベントを受信したとき、二つの出来事を起こすことになります。:
 
 ```csharp
 public class UpdateCustomerInformation : IHandleMessages<CustomerMoved> { ... }
@@ -13,11 +13,13 @@ and
 public class InitiateDistrictChangedCheck : IHandleMessages<CustomerMoved> { ... }
 ```
 But then your `CustomerMoved` event looks like this:
+ーーーそして`CustomerMoved`イベントは以下のような感じになっています:
 
 ```csharp
 public class CustomerMoved : GeneralCustomerChange { ... }
 ```
 and you actually have a handler that will sometimes notify some customer handling department of certain things that relate to when general stuff changes on a customer:
+ーーーそして、何回か報告するハンドラ
 
 ```csharp
 public class NotifyCustomerDepartmentSometimes : IHandleMessages<GeneralCustomerChange> { 
